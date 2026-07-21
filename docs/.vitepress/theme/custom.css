@@ -1,0 +1,160 @@
+/**
+ * "헌책방 노트" 테마 — VitePress 기본 테마 변수 덮어쓰기
+ * 토큰 출처: design/handoff/tokens.css
+ * 방식: 기본 테마 유지 + CSS 변수 오버라이드 (커스텀 컴포넌트 없음)
+ */
+
+/* ---------- 색 토큰 · 라이트 (종이) ---------- */
+:root {
+  --vp-c-bg: #f6f1e5;
+  --vp-c-bg-soft: #efe8d8;
+  --vp-c-bg-alt: #f1eada; /* 사이드바 배경 */
+  --vp-c-bg-elv: #f6f1e5; /* 검색 모달 등 떠 있는 면 */
+
+  --vp-c-text-1: #2e2a24;
+  --vp-c-text-2: #6e6659;
+  --vp-c-text-3: #8a8272;
+
+  --vp-c-divider: #ddd3be;
+  --vp-c-gutter: #ddd3be;
+  --vp-c-border: #ddd3be;
+  --wb-divider-soft: #eae2cf; /* 표 행 구분선 등 옅은 괘선 */
+
+  /* 포인트(인주색): 링크·버튼·활성 상태 */
+  --vp-c-brand-1: #b5482a;
+  --vp-c-brand-2: #8f3720; /* 호버 */
+  --vp-c-brand-3: #b5482a; /* 버튼 채움 */
+  --vp-c-brand-soft: rgba(181, 72, 42, 0.14);
+
+  /* 코드 */
+  --vp-code-block-bg: #fbf8f0;
+  --vp-code-bg: #efe8d8;
+  --vp-code-color: #8f3720;
+
+  /* 버튼 (brand 채움 + 종이색 글자) */
+  --vp-button-brand-bg: var(--vp-c-brand-1);
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #f6f1e5;
+  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #f6f1e5;
+  --vp-button-brand-active-bg: var(--vp-c-brand-2);
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #f6f1e5;
+
+  /* 히어로 제목: 그라데이션 대신 잉크색 */
+  --vp-home-hero-name-color: var(--vp-c-text-1);
+
+  /* 타이포 */
+  --vp-font-family-base: 'Pretendard Variable', 'Pretendard', -apple-system,
+    'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular',
+    'Consolas', monospace;
+  --wb-font-serif: 'Gowun Batang', 'Batang', 'AppleMyungjo', serif;
+}
+
+/* ---------- 색 토큰 · 다크 (밤의 서재) ---------- */
+.dark {
+  --vp-c-bg: #241f19;
+  --vp-c-bg-soft: #2e2820;
+  --vp-c-bg-alt: #1f1b15;
+  --vp-c-bg-elv: #2e2820;
+
+  --vp-c-text-1: #e9e1d0;
+  --vp-c-text-2: #9c9180;
+  --vp-c-text-3: #8a8070;
+
+  --vp-c-divider: #3e362b;
+  --vp-c-gutter: #3e362b;
+  --vp-c-border: #3e362b;
+  --wb-divider-soft: #2e2820;
+
+  --vp-c-brand-1: #e07a52;
+  --vp-c-brand-2: #e8916e;
+  --vp-c-brand-3: #e07a52;
+  --vp-c-brand-soft: rgba(224, 122, 82, 0.16);
+
+  --vp-code-block-bg: #1c1813;
+  --vp-code-bg: #2e2820;
+  --vp-code-color: #e8916e;
+
+  --vp-button-brand-bg: var(--vp-c-brand-1);
+  --vp-button-brand-text: #241f19;
+  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
+  --vp-button-brand-hover-text: #241f19;
+  --vp-button-brand-active-bg: var(--vp-c-brand-2);
+  --vp-button-brand-active-text: #241f19;
+}
+
+/* ---------- 본문 타이포 (목업 스펙: 16.5px/1.85 → 768px↑ 17px/1.9) ---------- */
+.vp-doc {
+  font-size: 16.5px;
+  line-height: 1.85;
+}
+
+@media (min-width: 768px) {
+  .vp-doc {
+    font-size: 17px;
+    line-height: 1.9;
+  }
+}
+
+/* 제목은 세리프 (h1~h3) */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3 {
+  font-family: var(--wb-font-serif);
+  line-height: 1.45;
+}
+
+/* ---------- 표지 히어로: 세리프 제목 ---------- */
+.VPHero .name,
+.VPHero .text {
+  font-family: var(--wb-font-serif);
+}
+
+/* ---------- 인용문: 좌측 브랜드색 보더 + 옅은 배경 + 세리프 ---------- */
+.vp-doc blockquote {
+  border-left: 3px solid var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+  border-radius: 0 6px 6px 0;
+  padding: 12px 20px;
+}
+
+.vp-doc blockquote > p {
+  font-family: var(--wb-font-serif);
+  font-size: inherit;
+  color: var(--vp-c-text-1);
+}
+
+/* ---------- 표: 줄무늬 제거, 가로 괘선만 담백하게 ---------- */
+.vp-doc table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.vp-doc tr {
+  border: 0;
+  background-color: transparent;
+}
+
+.vp-doc tr:nth-child(2n) {
+  background-color: transparent;
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: 0;
+  padding: 10px 12px;
+}
+
+.vp-doc th {
+  font-family: var(--wb-font-serif);
+  color: var(--vp-c-text-1);
+  border-bottom: 1px solid var(--vp-c-divider);
+  background-color: transparent;
+}
+
+.vp-doc td {
+  border-bottom: 1px solid var(--wb-divider-soft);
+}

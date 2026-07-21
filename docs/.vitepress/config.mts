@@ -31,6 +31,27 @@ export default defineConfig({
   base: '/dev-book/',
   cleanUrls: true,
 
+  // 폰트: 제목 세리프(Gowun Batang) + 코드(JetBrains Mono) + 본문(Pretendard)
+  // @import 대신 head 링크 방식 — display=swap이라 폰트 로드 전에도 글이 보인다.
+  head: [
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    [
+      'link',
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap',
+      },
+    ],
+    [
+      'link',
+      {
+        rel: 'stylesheet',
+        href: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css',
+      },
+    ],
+  ],
+
   themeConfig: {
     nav: [
       { text: '개발일지', link: '/journal/day-01' },
